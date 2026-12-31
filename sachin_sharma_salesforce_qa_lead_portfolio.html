@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sachin Sharma | Salesforce QA Lead & Test Automation Architect</title>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0B1120',
+                        cardDark: '#111C35',
+                        alabaster: '#F8FAFC',
+                        sfBlue: '#3B82F6',
+                        execIndigo: '#6366F1',
+                        execCyan: '#06B6D4',
+                        execEmerald: '#10B981',
+                        execAmber: '#F59E0B',
+                    },
+                    animation: {
+                        'blink': 'blink 1s step-end infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3B82F6; }
+
+        /* Reveal animation via IntersectionObserver */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Executive Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #3B82F6 0%, #6366F1 40%, #06B6D4 80%, #10B981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-text-amber {
+            background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphic Dark Card */
+        .dark .exec-card {
+            background: rgba(17, 28, 53, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+        .exec-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+        }
+
+        /* Subtle Dot Grid Background */
+        .bg-grid {
+            background-size: 36px 36px;
+            background-image: radial-gradient(rgba(59, 130, 246, 0.12) 1px, transparent 1px);
+        }
+        .dark .bg-grid {
+            background-image: radial-gradient(rgba(99, 102, 241, 0.16) 1px, transparent 1px);
+        }
+
+        /* Active Nav Link */
+        .nav-link.active-link {
+            color: #3B82F6;
+            background: rgba(59, 130, 246, 0.1);
+        }
+        .dark .nav-link.active-link {
+            color: #06B6D4;
+            background: rgba(6, 182, 212, 0.12);
+        }
+
+        /* Animated Portrait Ring */
+        .portrait-ring {
+            background: conic-gradient(from 0deg, #3B82F6, #6366F1, #06B6D4, #10B981, #F59E0B, #3B82F6);
+        }
+    </style>
+</head>
+<body class="bg-alabaster text-slate-900 dark:bg-obsidian dark:text-[#F8FAFC] font-sans antialiased transition-colors duration-300 bg-grid selection:bg-sfBlue/30 selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- 1. Sticky Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-white/85 dark:bg-obsidian/80 backdrop-blur-lg border-b border-slate-200/80 dark:border-slate-400/15">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="font-display text-lg md:text-xl font-bold tracking-tight flex items-center gap-2 group">
+                    <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-sfBlue to-execIndigo text-white flex items-center justify-center text-sm shadow-md shadow-sfBlue/25">SS</span>
+                    <span class="text-slate-900 dark:text-white">Sachin <span class="text-sfBlue dark:text-execCyan">Sharma</span></span>
+                </a>
+
+                <!-- Desktop Navigation with Scroll-Spy -->
+                <nav class="hidden md:flex items-center gap-1">
+                    <a href="#home" data-section="home" class="nav-link active-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-[#94A3B8] hover:text-sfBlue dark:hover:text-execCyan transition-colors">Home</a>
+                    <a href="#about" data-section="about" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-[#94A3B8] hover:text-sfBlue dark:hover:text-execCyan transition-colors">Summary</a>
+                    <a href="#skills" data-section="skills" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-[#94A3B8] hover:text-sfBlue dark:hover:text-execCyan transition-colors">Skills</a>
+                    <a href="#projects" data-section="projects" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-[#94A3B8] hover:text-sfBlue dark:hover:text-execCyan transition-colors">Impact</a>
+                    <a href="#experience" data-section="experience" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-[#94A3B8] hover:text-sfBlue dark:hover:text-execCyan transition-colors">Experience</a>
+                    <a href="#education" data-section="education" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-[#94A3B8] hover:text-sfBlue dark:hover:text-execCyan transition-colors">Credentials</a>
+                    <a href="#contact" data-section="contact" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-[#94A3B8] hover:text-sfBlue dark:hover:text-execCyan transition-colors">Contact</a>
+                </nav>
+
+                <!-- Theme Toggle & Mobile Menu Button -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="theme-toggle" aria-label="Toggle Dark Mode" class="w-10 h-10 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-cardDark text-slate-700 dark:text-execAmber border border-slate-200 dark:border-slate-400/20 hover:border-sfBlue/50 transition-all active:scale-95">
+                        <i class="fa-solid fa-sun hidden dark:inline text-base"></i>
+                        <i class="fa-solid fa-moon dark:hidden text-base"></i>
+                    </button>
+
+                    <button id="mobile-menu-btn" aria-label="Open Menu" class="md:hidden w-10 h-10 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-cardDark text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-400/20">
+                        <i id="menu-icon" class="fa-solid fa-bars text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-cardDark border-b border-slate-200 dark:border-slate-400/15 px-4 pt-2 pb-5 shadow-2xl">
+            <div class="flex flex-col gap-1">
+                <a href="#home" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian/60">Home</a>
+                <a href="#about" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian/60">Executive Summary</a>
+                <a href="#skills" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian/60">Core Competencies</a>
+                <a href="#projects" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian/60">Architecture & Impact</a>
+                <a href="#experience" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian/60">Experience Timeline</a>
+                <a href="#education" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian/60">Certifications & Education</a>
+                <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian/60">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section -->
+        <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+            <!-- Executive Ambient Glows -->
+            <div class="absolute top-16 -left-24 w-96 h-96 bg-sfBlue/15 dark:bg-sfBlue/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-12 -right-24 w-96 h-96 bg-execEmerald/10 dark:bg-execCyan/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[32rem] h-[32rem] bg-execAmber/5 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+                <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-16">
+                    <!-- Left Hero Content -->
+                    <div class="flex-1 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-execEmerald/10 border border-execEmerald/25 text-emerald-700 dark:text-execEmerald text-xs sm:text-sm font-semibold mb-6">
+                            <span class="relative flex h-2.5 w-2.5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-execEmerald opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-execEmerald"></span>
+                            </span>
+                            Available for Leadership & Architect Roles
+                        </div>
+
+                        <p class="text-slate-600 dark:text-[#94A3B8] font-display text-base sm:text-lg mb-2">Hello, I am</p>
+
+                        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
+                            Sachin <span class="gradient-text">Sharma</span>
+                        </h1>
+
+                        <!-- Rotating Typing Effect -->
+                        <div class="min-h-[2.75rem] sm:min-h-[3.25rem] flex items-center justify-center lg:justify-start mb-5">
+                            <span class="text-lg sm:text-2xl lg:text-[1.7rem] font-semibold font-display text-slate-700 dark:text-slate-200">
+                                <span id="typed-text" class="text-sfBlue dark:text-execCyan"></span><span class="inline-block w-0.5 h-6 sm:h-7 bg-execAmber ml-1 align-middle animate-blink"></span>
+                            </span>
+                        </div>
+
+                        <p class="text-slate-600 dark:text-[#94A3B8] text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                            Salesforce QA Lead & Test Automation Architect in <strong class="text-slate-900 dark:text-white">Pune, India</strong> with <strong class="text-slate-900 dark:text-white">11+ years</strong> in Quality Engineering and <strong class="text-sfBlue dark:text-execCyan">8+ years</strong> specializing in Salesforce CRM. Architecting self-healing Playwright, Java-Selenium & Agentic AI quality gates.
+                        </p>
+
+                        <!-- CTA Buttons -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-8">
+                            <a href="#experience" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sfBlue via-execIndigo to-execCyan hover:opacity-95 text-white font-semibold shadow-lg shadow-sfBlue/25 transition-all hover:-translate-y-0.5 active:translate-y-0">
+                                <i class="fa-solid fa-briefcase"></i>
+                                View Experience
+                            </a>
+                            <a href="#contact" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl exec-card text-slate-800 dark:text-white font-semibold hover:border-sfBlue/60 dark:hover:border-execCyan/60 transition-all hover:-translate-y-0.5 shadow-sm">
+                                <i class="fa-solid fa-paper-plane text-execAmber"></i>
+                                Get in Touch
+                            </a>
+                            <button data-copy="sh.sachin020@gmail.com" data-label="Email" class="copy-btn inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-slate-100 dark:bg-cardDark text-slate-700 dark:text-slate-200 font-semibold border border-slate-200 dark:border-slate-400/20 hover:border-execEmerald/50 transition-all hover:-translate-y-0.5">
+                                <i class="fa-regular fa-copy text-execEmerald"></i>
+                                Copy Email
+                            </button>
+                        </div>
+
+                        <!-- Social & Direct Links -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                            <a href="https://linkedin.com/in/sachin-sharma07" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl exec-card text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-sfBlue dark:hover:text-execCyan transition-all shadow-sm">
+                                <i class="fa-brands fa-linkedin text-sfBlue text-base"></i> LinkedIn
+                            </a>
+                            <button data-copy="sh.sachin020@gmail.com" data-label="Email" class="copy-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl exec-card text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-execCyan transition-all shadow-sm">
+                                <i class="fa-solid fa-envelope text-execCyan text-sm"></i> sh.sachin020@gmail.com
+                            </button>
+                            <button data-copy="+91 96503 23179" data-label="Phone number" class="copy-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl exec-card text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-execEmerald transition-all shadow-sm">
+                                <i class="fa-solid fa-phone text-execEmerald text-sm"></i> +91 96503 23179
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Profile Portrait Frame -->
+                    <div class="relative flex-shrink-0 animate-float">
+                        <div class="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[22rem] lg:h-[22rem]">
+                            <!-- Spinning Gradient Border Ring -->
+                            <div class="absolute inset-0 rounded-full portrait-ring animate-spin-slow opacity-90 blur-[1px]"></div>
+                            <div class="absolute inset-[5px] rounded-full bg-alabaster dark:bg-obsidian p-1.5">
+                                <div class="w-full h-full rounded-full overflow-hidden bg-slate-900 relative flex items-center justify-center shadow-inner">
+                                    <!-- Uploaded Profile Picture -->
+                                    <img
+                                        src="unnamed_3.jpg"
+                                        alt="Sachin Sharma - Salesforce QA Lead"
+                                        class="w-full h-full object-cover object-top"
+                                        onerror="this.style.display='none'; document.getElementById('avatar-fallback').classList.remove('hidden');"
+                                    >
+                                    <!-- Clean CSS Initials Fallback -->
+                                    <div id="avatar-fallback" class="hidden absolute inset-0 bg-gradient-to-br from-obsidian via-cardDark to-execIndigo flex flex-col items-center justify-center text-white">
+                                        <span class="font-display text-6xl font-bold tracking-wider gradient-text">SS</span>
+                                        <span class="text-xs text-slate-400 mt-2 tracking-widest uppercase">Sachin Sharma</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Floating Micro-Badge 1: Experience -->
+                            <div class="absolute -bottom-2 -left-4 sm:bottom-6 sm:-left-8 exec-card rounded-2xl px-4 py-2.5 shadow-xl flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-lg bg-execAmber/15 text-execAmber flex items-center justify-center">
+                                    <i class="fa-solid fa-award text-base"></i>
+                                </div>
+                                <div class="text-left">
+                                    <p class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-[#94A3B8] leading-none">Experience</p>
+                                    <p class="text-sm font-bold text-slate-900 dark:text-white leading-tight font-display">11+ Yrs Exp</p>
+                                </div>
+                            </div>
+
+                            <!-- Floating Micro-Badge 2: Salesforce CRM -->
+                            <div class="absolute -top-2 -right-3 sm:top-4 sm:-right-6 exec-card rounded-2xl px-3.5 py-2 shadow-xl flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-sfBlue/15 text-sfBlue flex items-center justify-center">
+                                    <i class="fa-brands fa-salesforce text-lg"></i>
+                                </div>
+                                <div class="text-left">
+                                    <p class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-[#94A3B8] leading-none">Specialist</p>
+                                    <p class="text-sm font-bold text-slate-900 dark:text-white leading-tight font-display">Salesforce CRM</p>
+                                </div>
+                            </div>
+
+                            <!-- Floating Micro-Badge 3: Faster Cycles -->
+                            <div class="absolute bottom-2 -right-4 sm:bottom-12 sm:-right-10 exec-card rounded-2xl px-3.5 py-2 shadow-xl flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-execEmerald/15 text-execEmerald flex items-center justify-center">
+                                    <i class="fa-solid fa-bolt text-sm"></i>
+                                </div>
+                                <div class="text-left">
+                                    <p class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-[#94A3B8] leading-none">Regression</p>
+                                    <p class="text-sm font-bold text-slate-900 dark:text-white leading-tight font-display">83% Faster Cycles</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-center text-slate-500 dark:text-[#94A3B8]/80 mt-5">
+                            Portrait linked as <code class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-cardDark text-slate-700 dark:text-execCyan">unnamed_3.jpg</code>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Executive Summary & Animated Metric Cards -->
+        <section id="about" class="py-20 md:py-28 border-t border-slate-200/80 dark:border-slate-400/15 bg-white/60 dark:bg-cardDark/25">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14 reveal">
+                    <span class="font-display text-xs sm:text-sm text-sfBlue dark:text-execCyan uppercase tracking-widest font-semibold">01. Executive Summary</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Quality Engineering Leadership</h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-sfBlue via-execCyan to-execAmber mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <!-- Summary Text -->
+                    <div class="lg:col-span-7 reveal">
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+                            Zero-to-one Salesforce QA departments & autonomous quality gates.
+                        </h3>
+                        <p class="text-slate-600 dark:text-[#94A3B8] leading-relaxed mb-6 text-base">
+                            Results-driven Salesforce QA Lead and Test Automation Architect with <strong class="text-slate-900 dark:text-white">11+ years</strong> of overall quality engineering experience, including <strong class="text-slate-900 dark:text-white">8+ years</strong> of specialized experience in <strong class="text-sfBlue dark:text-execCyan">Salesforce CRM</strong> (Sales Cloud, Service Cloud, and E-Commerce Cloud). Proven zero-to-one ownership in establishing standalone Salesforce QA departments post-corporate separation. Expert in architecting scalable, self-healing <strong class="text-slate-900 dark:text-white">Playwright, Java-Selenium, and Rest Assured</strong> automation frameworks for complex Salesforce Lead-to-Cash, Account Management, and API integration workflows. Proven track record of leading teams of <strong class="text-slate-900 dark:text-white">10+ QA engineers</strong>, cutting regression cycle times by up to <strong class="text-execEmerald">83%</strong>, and leveraging <strong class="text-execAmber">Agentic AI</strong> for autonomous quality gates.
+                        </p>
+
+                        <!-- Quick Metadata Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="flex items-center gap-3.5 p-4 rounded-xl exec-card shadow-sm">
+                                <div class="w-10 h-10 rounded-lg bg-sfBlue/10 text-sfBlue flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-[#94A3B8]">Base Location</p>
+                                    <p class="text-sm font-semibold text-slate-900 dark:text-white">Pune, India (Open to relocate / Remote)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3.5 p-4 rounded-xl exec-card shadow-sm">
+                                <div class="w-10 h-10 rounded-lg bg-execAmber/15 text-execAmber flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-robot"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-[#94A3B8]">Innovation Focus</p>
+                                    <p class="text-sm font-semibold text-slate-900 dark:text-white">Agentic AI for Test Engineering</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Animated Counter Cards -->
+                    <div class="lg:col-span-5 grid grid-cols-2 gap-4 reveal">
+                        <div class="p-6 rounded-2xl exec-card text-center hover:border-sfBlue/50 transition-all shadow-sm">
+                            <p class="font-display text-3xl sm:text-4xl font-bold gradient-text counter" data-target="11" data-suffix="+">0</p>
+                            <p class="text-sm text-slate-600 dark:text-[#94A3B8] mt-2 font-medium">Years Quality Engineering</p>
+                        </div>
+                        <div class="p-6 rounded-2xl exec-card text-center hover:border-execCyan/50 transition-all shadow-sm">
+                            <p class="font-display text-3xl sm:text-4xl font-bold gradient-text counter" data-target="8" data-suffix="+">0</p>
+                            <p class="text-sm text-slate-600 dark:text-[#94A3B8] mt-2 font-medium">Years Salesforce CRM</p>
+                        </div>
+                        <div class="p-6 rounded-2xl exec-card text-center hover:border-execEmerald/50 transition-all shadow-sm">
+                            <p class="font-display text-3xl sm:text-4xl font-bold text-execEmerald counter" data-target="83" data-suffix="%">0</p>
+                            <p class="text-sm text-slate-600 dark:text-[#94A3B8] mt-2 font-medium">Max Regression Reduction</p>
+                        </div>
+                        <div class="p-6 rounded-2xl exec-card text-center hover:border-execAmber/50 transition-all shadow-sm">
+                            <p class="font-display text-3xl sm:text-4xl font-bold gradient-text-amber counter" data-target="10" data-suffix="+">0</p>
+                            <p class="text-sm text-slate-600 dark:text-[#94A3B8] mt-2 font-medium">QA Engineers Led</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Core Competencies (6 Categorized Cards) -->
+        <section id="skills" class="py-20 md:py-28 border-t border-slate-200/80 dark:border-slate-400/15">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14 reveal">
+                    <span class="font-display text-xs sm:text-sm text-sfBlue dark:text-execCyan uppercase tracking-widest font-semibold">02. Core Competencies</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Skills & Technical Stack</h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-sfBlue via-execCyan to-execAmber mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Salesforce Ecosystem -->
+                    <div class="p-6 rounded-2xl exec-card hover:border-sfBlue/50 transition-all shadow-sm reveal">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-sfBlue/15 text-sfBlue flex items-center justify-center">
+                                <i class="fa-brands fa-salesforce text-2xl"></i>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Salesforce Ecosystem</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-sfBlue/10 text-sfBlue border border-sfBlue/20">Sales Cloud</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-sfBlue/10 text-sfBlue border border-sfBlue/20">Service Cloud</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-sfBlue/10 text-sfBlue border border-sfBlue/20">E-Commerce Cloud</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Lead-to-Cash</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Account Management (Sold-To, Ship-To)</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Opportunities</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Quotations</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Proposals</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Orders</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Cases</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Credit-Note Modules</span>
+                        </div>
+                    </div>
+
+                    <!-- Test Automation -->
+                    <div class="p-6 rounded-2xl exec-card hover:border-execIndigo/50 transition-all shadow-sm reveal">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-execIndigo/15 text-execIndigo flex items-center justify-center">
+                                <i class="fa-solid fa-gears text-xl"></i>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Test Automation</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-execIndigo/10 text-execIndigo dark:text-indigo-300 border border-execIndigo/20">Playwright</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-execIndigo/10 text-execIndigo dark:text-indigo-300 border border-execIndigo/20">Selenium WebDriver</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Appium (Mobile)</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Page Object Model (POM)</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">BDD Cucumber</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">TestNG</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">JUnit</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Tricentis Tosca (AS1, AS2, API)</span>
+                        </div>
+                    </div>
+
+                    <!-- API & Performance -->
+                    <div class="p-6 rounded-2xl exec-card hover:border-execCyan/50 transition-all shadow-sm reveal">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-execCyan/15 text-execCyan flex items-center justify-center">
+                                <i class="fa-solid fa-gauge-high text-xl"></i>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">API & Performance</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-execCyan/10 text-cyan-700 dark:text-execCyan border border-execCyan/20">Rest Assured</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Postman</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">JMeter</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">BlazeMeter</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">REST & SOAP Web Services</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Salesforce Integration Testing</span>
+                        </div>
+                    </div>
+
+                    <!-- Languages & Data -->
+                    <div class="p-6 rounded-2xl exec-card hover:border-sfBlue/50 transition-all shadow-sm reveal">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-sfBlue/15 text-sfBlue flex items-center justify-center">
+                                <i class="fa-solid fa-code text-xl"></i>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Languages & Data</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-sfBlue/10 text-sfBlue border border-sfBlue/20">Java (Expert)</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">JavaScript</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Python (Basic)</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">SQL</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Oracle DB</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">JDBC Integration</span>
+                        </div>
+                    </div>
+
+                    <!-- DevOps & Tooling -->
+                    <div class="p-6 rounded-2xl exec-card hover:border-execEmerald/50 transition-all shadow-sm reveal">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-execEmerald/15 text-execEmerald flex items-center justify-center">
+                                <i class="fa-solid fa-infinity text-xl"></i>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">DevOps & Tooling</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-execEmerald/10 text-emerald-700 dark:text-execEmerald border border-execEmerald/20">Jenkins CI/CD</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Maven</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Git</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Bitbucket</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">SVN</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Jira</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Apache POI</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">IntelliJ</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Eclipse</span>
+                        </div>
+                    </div>
+
+                    <!-- Leadership & AI -->
+                    <div class="p-6 rounded-2xl exec-card hover:border-execAmber/50 transition-all shadow-sm reveal">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-execAmber/15 text-execAmber flex items-center justify-center">
+                                <i class="fa-solid fa-crown text-xl"></i>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Leadership & AI</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-execAmber/15 text-amber-800 dark:text-execAmber border border-execAmber/25">Agentic AI for Test Automation</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Salesforce QA Strategy</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Zero-to-One Test Architecture</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Code Reviews</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Team Mentorship</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-obsidian/80 text-slate-700 dark:text-slate-300">Feasibility & PoC</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Architecture & Impact Highlights (Filterable Project Grid) -->
+        <section id="projects" class="py-20 md:py-28 border-t border-slate-200/80 dark:border-slate-400/15 bg-white/60 dark:bg-cardDark/25">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10 reveal">
+                    <span class="font-display text-xs sm:text-sm text-sfBlue dark:text-execCyan uppercase tracking-widest font-semibold">03. Architecture & Impact</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Featured Highlights</h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-sfBlue via-execCyan to-execAmber mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12 reveal">
+                    <button class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-gradient-to-r from-sfBlue to-execIndigo text-white shadow-md shadow-sfBlue/25" data-filter="all">All</button>
+                    <button class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all exec-card text-slate-600 dark:text-[#94A3B8] hover:border-sfBlue/50" data-filter="salesforce">Salesforce CRM</button>
+                    <button class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all exec-card text-slate-600 dark:text-[#94A3B8] hover:border-sfBlue/50" data-filter="automation">Automation</button>
+                    <button class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all exec-card text-slate-600 dark:text-[#94A3B8] hover:border-sfBlue/50" data-filter="api">API / Performance</button>
+                </div>
+
+                <!-- 6 Highlights Grid -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 1. Medtronic MiniMed -->
+                    <article class="project-card group rounded-2xl exec-card p-6 hover:border-sfBlue/50 transition-all hover:-translate-y-1 shadow-sm flex flex-col reveal" data-categories="salesforce automation">
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-sfBlue/15 text-sfBlue flex items-center justify-center flex-shrink-0">
+                                <i class="fa-brands fa-salesforce text-2xl"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-execAmber/15 text-amber-800 dark:text-execAmber border border-execAmber/25">Medtronic MiniMed</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white group-hover:text-sfBlue dark:group-hover:text-execCyan transition-colors mb-2">Standalone Salesforce QA Dept</h3>
+                        <p class="text-sm text-slate-600 dark:text-[#94A3B8] leading-relaxed mb-5 flex-1">
+                            Zero-to-one QA setup post-corporate separation, achieving <strong class="text-slate-900 dark:text-white">85% regression automation</strong> (200+ workflows) and <strong class="text-execEmerald">60% faster execution</strong> (16h to 6h).
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-4 border-t border-slate-100 dark:border-slate-400/15">
+                            <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">0-to-1 Setup</span>
+                            <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">85% Automated</span>
+                            <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">60% Faster</span>
+                        </div>
+                    </article>
+
+                    <!-- 2. Hybrid Playwright & Java-Selenium Framework -->
+                    <article class="project-card group rounded-2xl exec-card p-6 hover:border-execIndigo/50 transition-all hover:-translate-y-1 shadow-sm flex flex-col reveal" data-categories="automation salesforce">
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-execIndigo/15 text-execIndigo flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-layer-group text-xl"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-execIndigo/15 text-execIndigo dark:text-indigo-300 border border-execIndigo/25">Framework</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white group-hover:text-execIndigo transition-colors mb-2">Hybrid Playwright & Java-Selenium Framework</h3>
+                        <p class="text-sm text-slate-600 dark:text-[#94A3B8] leading-relaxed mb-5 flex-1">
+                            Self-healing UI automation for dynamic Salesforce Lightning/CRM components integrated with <strong class="text-slate-900 dark:text-white">Bitbucket & Jenkins</strong> CI/CD pipelines.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-4 border-t border-slate-100 dark:border-slate-400/15">
+                            <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Playwright</span>
+                            <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Java-Selenium</span>
+                            <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Jenkins</span>
+                        </div>
+                    </article>
+
+                    <!-- 3. Banking & Wealth CRM Automation (LTI) -->
+                    <article class="project-card group rounded-2xl exec-card p-6 hover:border-execCyan/50 transition-all hover:-translate-y-1 shadow-sm flex flex-col reveal" data-categories="automation api">
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-execCyan/15 text-execCyan flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-building-columns text-xl"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-execCyan/15 text-cyan-700 dark:text-execCyan border border-execCyan/25">LTI</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white group-hover:text-execCyan transition-colors mb-2">Banking & Wealth CRM Automation</h3>
+                        <p class="text-sm text-slate-600 dark:text-[#94A3B8] leading-relaxed mb-5 flex-1">
+                            End-to-end UI + API automation for Unsecured Lending & Wealth Banking; <strong class="text-slate-900 dark:text-white">90% suite automated</strong> (250+ cases), <strong class="text-execEmerald">83% reduction</strong> (3 days to 5 hrs).
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-4 border-t border-slate-100 dark:border-slate-400/15">
+                            <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">90% Automated</span>
+                            <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Rest Assured</span>
+                            <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">83% Faster</span>
+                        </div>
+                    </article>
+
+                    <!-- 4. Mobile & Microservices Lead-to-Cash (Extentia) -->
+                    <article class="project-card group rounded-2xl exec-card p-6 hover:border-execEmerald/50 transition-all hover:-translate-y-1 shadow-sm flex flex-col reveal" data-categories="salesforce api">
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-execEmerald/15 text-execEmerald flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-mobile-screen-button text-xl"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-execEmerald/15 text-emerald-700 dark:text-execEmerald border border-execEmerald/25">Extentia</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white group-hover:text-execEmerald transition-colors mb-2">Mobile & Microservices Lead-to-Cash</h3>
+                        <p class="text-sm text-slate-600 dark:text-[#94A3B8] leading-relaxed mb-5 flex-1">
+                            Appium mobile CRM + Rest Assured API validation across Leads, Opportunities, Quotes & Orders; <strong class="text-execEmerald">30% manual effort saved</strong>.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-4 border-t border-slate-100 dark:border-slate-400/15">
+                            <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Appium</span>
+                            <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Rest Assured</span>
+                            <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">30% Saved</span>
+                        </div>
+                    </article>
+
+                    <!-- 5. Clinical Trials & Healthcare DB Validation -->
+                    <article class="project-card group rounded-2xl exec-card p-6 hover:border-sfBlue/50 transition-all hover:-translate-y-1 shadow-sm flex flex-col reveal" data-categories="api automation">
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-sfBlue/15 text-sfBlue flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-database text-xl"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sfBlue/15 text-sfBlue border border-sfBlue/25">Healthcare</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white group-hover:text-sfBlue transition-colors mb-2">Clinical Trials & Healthcare DB Validation</h3>
+                        <p class="text-sm text-slate-600 dark:text-[#94A3B8] leading-relaxed mb-5 flex-1">
+                            End-to-end healthcare web & mobile automation with <strong class="text-slate-900 dark:text-white">Oracle/JDBC</strong> backend database verification and cross-device Appium suites.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-4 border-t border-slate-100 dark:border-slate-400/15">
+                            <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">JDBC</span>
+                            <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Oracle DB</span>
+                            <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Appium</span>
+                        </div>
+                    </article>
+
+                    <!-- 6. Legacy-to-POM Modernization -->
+                    <article class="project-card group rounded-2xl exec-card p-6 hover:border-execAmber/50 transition-all hover:-translate-y-1 shadow-sm flex flex-col reveal" data-categories="automation salesforce">
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-execAmber/15 text-execAmber flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-cubes text-xl"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-execAmber/15 text-amber-800 dark:text-execAmber border border-execAmber/25">Modernization</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white group-hover:text-execAmber transition-colors mb-2">Legacy-to-POM Modernization</h3>
+                        <p class="text-sm text-slate-600 dark:text-[#94A3B8] leading-relaxed mb-5 flex-1">
+                            Transformed manual HRMS, E-Commerce & Healthcare CRM suites into modular <strong class="text-slate-900 dark:text-white">Java-Selenium POM</strong> frameworks.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-4 border-t border-slate-100 dark:border-slate-400/15">
+                            <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Java-Selenium</span>
+                            <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">POM</span>
+                            <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">TestNG</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Professional Experience Timeline (Interactive Expandable/Collapsible) -->
+        <section id="experience" class="py-20 md:py-28 border-t border-slate-200/80 dark:border-slate-400/15">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14 reveal">
+                    <span class="font-display text-xs sm:text-sm text-sfBlue dark:text-execCyan uppercase tracking-widest font-semibold">04. Career Journey</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Professional Experience</h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-sfBlue via-execCyan to-execAmber mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="relative border-l-2 border-slate-200 dark:border-slate-400/20 ml-3 sm:ml-6 space-y-8">
+                    <!-- 1. Medtronic MiniMed -->
+                    <div class="relative pl-7 sm:pl-10 reveal">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-execCyan ring-4 ring-alabaster dark:ring-obsidian"></span>
+                        <div class="p-6 rounded-2xl exec-card shadow-sm hover:border-execCyan/40 transition-colors">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                                <div>
+                                    <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">SDET Lead (Salesforce CRM)</h3>
+                                    <p class="text-sm font-semibold text-sfBlue dark:text-execCyan">Medtronic MiniMed • Pune</p>
+                                </div>
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-execCyan/15 text-cyan-700 dark:text-execCyan border border-execCyan/25 w-fit">
+                                    Nov 2025 – Present
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 dark:text-[#94A3B8] mb-3">Domain: Salesforce CRM (Sales Cloud, Service Cloud, E-Commerce Cloud) & Healthcare Medical Devices</p>
+                            <div class="exp-details space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                                <ul class="list-disc list-inside space-y-1.5">
+                                    <li>Spearheaded zero-to-one setup and standalone architecture of the Salesforce CRM QA department following corporate separation, establishing end-to-end test strategies, governance models, and automation frameworks independently.</li>
+                                    <li>Drove end-to-end Salesforce functional and regression test strategy across Account Management (Sold-To, Ship-To), Quotations, Proposals, Orders, Cases, and Credit-Note modules, identifying critical defects prior to production releases.</li>
+                                    <li>Architected and upgraded hybrid Playwright and Java-Selenium automation frameworks tailored for dynamic Salesforce UI components, integrated with Bitbucket and Jenkins pipelines to achieve 85% regression automation (200+ complex workflows).</li>
+                                    <li>Spearheaded parallel and distributed test execution, cutting Salesforce regression execution time by 60% (from 16 hours / 2 days to 6 hours) with automated reporting.</li>
+                                    <li>Lead and mentor a high-performing team of 10 QA and automation engineers; enforce strict code reviews and align QA delivery with business milestones during corporate restructuring.</li>
+                                </ul>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-400/15">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Salesforce CRM</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Java</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Playwright</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Selenium</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Rest Assured</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">TestNG</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Jenkins</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Bitbucket</span>
+                                </div>
+                                <button class="toggle-exp-btn text-xs font-semibold text-sfBlue dark:text-execCyan hover:underline flex items-center gap-1">
+                                    <span>Collapse</span> <i class="fa-solid fa-chevron-up text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. L&T Infotech (LTI) -->
+                    <div class="relative pl-7 sm:pl-10 reveal">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-execIndigo ring-4 ring-alabaster dark:ring-obsidian"></span>
+                        <div class="p-6 rounded-2xl exec-card shadow-sm hover:border-execIndigo/40 transition-colors">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                                <div>
+                                    <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Specialist - Quality Engineering</h3>
+                                    <p class="text-sm font-semibold text-execIndigo dark:text-indigo-400">L&T Infotech (LTI) • Pune</p>
+                                </div>
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-execIndigo/15 text-execIndigo dark:text-indigo-300 border border-execIndigo/25 w-fit">
+                                    Mar 2023 – Oct 2025
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 dark:text-[#94A3B8] mb-3">Client Project: Unsecured Lending, Wealth & Personal Banking (CRM & Core Platforms)</p>
+                            <div class="exp-details space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                                <ul class="list-disc list-inside space-y-1.5">
+                                    <li>Directed a 10-member QA team, managing sprint planning, task estimation, automated code reviews, and release readiness sign-offs for enterprise CRM and banking platforms.</li>
+                                    <li>Built end-to-end UI and API automation covering Customer Onboarding, Deposits, Card Issuance, Credit-Limit Upgrades, and Balance Transfers using Java, Selenium, and Rest Assured.</li>
+                                    <li>Reduced overall regression cycle time from 3 days to 5 hours (83% reduction) by implementing parallel batch executions in Jenkins, automating 90% of regression suites (250+ cases).</li>
+                                </ul>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-400/15">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Salesforce CRM</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Java</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Selenium</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Rest Assured</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Postman</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Oracle</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Jira</span>
+                                </div>
+                                <button class="toggle-exp-btn text-xs font-semibold text-sfBlue dark:text-execCyan hover:underline flex items-center gap-1">
+                                    <span>Collapse</span> <i class="fa-solid fa-chevron-up text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Extentia -->
+                    <div class="relative pl-7 sm:pl-10 reveal">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-execEmerald ring-4 ring-alabaster dark:ring-obsidian"></span>
+                        <div class="p-6 rounded-2xl exec-card shadow-sm hover:border-execEmerald/40 transition-colors">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                                <div>
+                                    <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Senior QA Professional (Salesforce CRM)</h3>
+                                    <p class="text-sm font-semibold text-emerald-600 dark:text-execEmerald">Extentia Information Technology • Pune</p>
+                                </div>
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-execEmerald/15 text-emerald-700 dark:text-execEmerald border border-execEmerald/25 w-fit">
+                                    Feb 2021 – Mar 2023
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 dark:text-[#94A3B8] mb-3">Projects: Sequoia (Salesforce CRM), Omya | Web & Mobile</p>
+                            <div class="exp-details space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                                <ul class="list-disc list-inside space-y-1.5">
+                                    <li>Led test automation for core Salesforce CRM Lead-to-Cash workflows (Leads, Opportunities, Quotes, Pipeline, and Orders), ensuring seamless data integrity across web and mobile interfaces.</li>
+                                    <li>Expanded mobile CRM test automation footprint using Appium and integrated Rest Assured for backend microservices and API validation, cutting manual regression effort by 30% and catching high-priority integration defects early.</li>
+                                </ul>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-400/15">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Salesforce CRM</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Java</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Appium</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Rest Assured</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Bitbucket</span>
+                                </div>
+                                <button class="toggle-exp-btn text-xs font-semibold text-sfBlue dark:text-execCyan hover:underline flex items-center gap-1">
+                                    <span>Collapse</span> <i class="fa-solid fa-chevron-up text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Three Sixty Logica -->
+                    <div class="relative pl-7 sm:pl-10 reveal">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-sfBlue ring-4 ring-alabaster dark:ring-obsidian"></span>
+                        <div class="p-6 rounded-2xl exec-card shadow-sm hover:border-sfBlue/40 transition-colors">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                                <div>
+                                    <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">QA Consultant</h3>
+                                    <p class="text-sm font-semibold text-sfBlue">Three Sixty Logica Testing Services • Noida</p>
+                                </div>
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-sfBlue/15 text-sfBlue border border-sfBlue/25 w-fit">
+                                    Dec 2019 – Feb 2021
+                                </span>
+                            </div>
+                            <div class="exp-details space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                                <p>Automated clinical trials and enterprise CRM/healthcare web applications with backend database validation via JDBC and cross-device mobile testing using Appium.</p>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-400/15">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Salesforce CRM</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Selenium</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Appium</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">JDBC</span>
+                                </div>
+                                <button class="toggle-exp-btn text-xs font-semibold text-sfBlue dark:text-execCyan hover:underline flex items-center gap-1">
+                                    <span>Collapse</span> <i class="fa-solid fa-chevron-up text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. MTech India & NextGen Vision Technology -->
+                    <div class="relative pl-7 sm:pl-10 reveal">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-execAmber ring-4 ring-alabaster dark:ring-obsidian"></span>
+                        <div class="p-6 rounded-2xl exec-card shadow-sm hover:border-execAmber/40 transition-colors">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                                <div>
+                                    <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">QA Analyst / Software Test Engineer</h3>
+                                    <p class="text-sm font-semibold text-amber-700 dark:text-execAmber">MTech India & NextGen Vision Technology</p>
+                                </div>
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-execAmber/15 text-amber-800 dark:text-execAmber border border-execAmber/25 w-fit">
+                                    Oct 2015 – Nov 2019
+                                </span>
+                            </div>
+                            <div class="exp-details space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                                <p>Engineered functional and automated test suites for Salesforce CRM, Healthcare CRM, E-Commerce, and HRMS platforms, transitioning legacy manual test suites into modular Java-Selenium Page Object Model (POM) frameworks.</p>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-400/15">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Salesforce CRM</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">Java</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">POM</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">TestNG</span>
+                                    <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-obsidian/80 text-slate-600 dark:text-slate-300">SQL</span>
+                                </div>
+                                <button class="toggle-exp-btn text-xs font-semibold text-sfBlue dark:text-execCyan hover:underline flex items-center gap-1">
+                                    <span>Collapse</span> <i class="fa-solid fa-chevron-up text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Certifications & Education -->
+        <section id="education" class="py-20 md:py-28 border-t border-slate-200/80 dark:border-slate-400/15 bg-white/60 dark:bg-cardDark/25">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14 reveal">
+                    <span class="font-display text-xs sm:text-sm text-sfBlue dark:text-execCyan uppercase tracking-widest font-semibold">05. Credentials</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Certifications & Education</h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-sfBlue via-execCyan to-execAmber mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Certifications -->
+                    <div class="p-6 sm:p-8 rounded-2xl exec-card shadow-sm reveal">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-11 h-11 rounded-xl bg-execAmber/15 text-execAmber flex items-center justify-center">
+                                <i class="fa-solid fa-certificate text-xl"></i>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Certifications</h3>
+                        </div>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-sfBlue mt-1"></i>
+                                <div>
+                                    <p class="font-semibold text-slate-900 dark:text-white text-sm">Salesforce CRM Certified</p>
+                                    <p class="text-xs text-slate-500 dark:text-[#94A3B8]">CRM Platform & Cloud Quality Engineering</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-execIndigo mt-1"></i>
+                                <div>
+                                    <p class="font-semibold text-slate-900 dark:text-white text-sm">Tricentis Tosca Certified</p>
+                                    <p class="text-xs text-slate-500 dark:text-[#94A3B8]">AS1, AS2, API Automator</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-execAmber mt-1"></i>
+                                <div>
+                                    <p class="font-semibold text-slate-900 dark:text-white text-sm">Agentic AI for Test Engineering Workshop</p>
+                                    <p class="text-xs text-slate-500 dark:text-[#94A3B8]">Autonomous Quality Gates & AI-Assisted Testing</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-execEmerald mt-1"></i>
+                                <div>
+                                    <p class="font-semibold text-slate-900 dark:text-white text-sm">Java Enterprise Edition & Python Certifications</p>
+                                    <p class="text-xs text-slate-500 dark:text-[#94A3B8]">Enterprise Programming & Scripting</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="p-6 sm:p-8 rounded-2xl exec-card shadow-sm flex flex-col justify-between reveal">
+                        <div>
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-11 h-11 rounded-xl bg-sfBlue/15 text-sfBlue flex items-center justify-center">
+                                    <i class="fa-solid fa-graduation-cap text-xl"></i>
+                                </div>
+                                <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Education</h3>
+                            </div>
+                            <div class="p-5 rounded-xl bg-slate-50 dark:bg-obsidian/70 border border-slate-200 dark:border-slate-400/15">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sfBlue/15 text-sfBlue mb-2">2013</span>
+                                <h4 class="font-display text-lg font-bold text-slate-900 dark:text-white">B.Tech / B.E.</h4>
+                                <p class="text-sm text-slate-600 dark:text-[#94A3B8] mt-1">UPTU (Uttar Pradesh Technical University)</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 p-5 rounded-xl bg-slate-50 dark:bg-obsidian/70 border border-slate-200 dark:border-slate-400/15 flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-execEmerald/15 text-execEmerald flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-[#94A3B8]">Location</p>
+                                <p class="text-sm font-semibold text-slate-900 dark:text-white">Pune, Maharashtra, India</p>
+                                <p class="text-xs text-execEmerald mt-0.5">Open to relocate / Remote</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Contact Section -->
+        <section id="contact" class="py-20 md:py-28 border-t border-slate-200/80 dark:border-slate-400/15">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14 reveal">
+                    <span class="font-display text-xs sm:text-sm text-sfBlue dark:text-execCyan uppercase tracking-widest font-semibold">06. Contact</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Get In Touch</h2>
+                    <p class="text-slate-600 dark:text-[#94A3B8] max-w-xl mx-auto mt-3 text-sm sm:text-base">
+                        Interested in discussing Salesforce QA Leadership, Test Automation Architecture, or Agentic AI quality engineering? Reach out directly.
+                    </p>
+                    <div class="w-20 h-1 bg-gradient-to-r from-sfBlue via-execCyan to-execAmber mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Quick-Copy Contact Cards -->
+                    <div class="lg:col-span-5 reveal">
+                        <div class="p-6 rounded-2xl exec-card shadow-sm space-y-4">
+                            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-2">Direct Channels</h3>
+
+                            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-obsidian/70 border border-slate-200 dark:border-slate-400/15">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-10 h-10 rounded-lg bg-execCyan/15 text-execCyan flex items-center justify-center flex-shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="text-xs text-slate-500 dark:text-[#94A3B8]">Email</p>
+                                        <a href="mailto:sh.sachin020@gmail.com" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-execCyan truncate block">sh.sachin020@gmail.com</a>
+                                    </div>
+                                </div>
+                                <button data-copy="sh.sachin020@gmail.com" data-label="Email" aria-label="Copy Email" class="copy-btn p-2 rounded-lg text-slate-500 hover:text-execCyan hover:bg-slate-200/60 dark:hover:bg-cardDark transition-colors">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-obsidian/70 border border-slate-200 dark:border-slate-400/15">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-10 h-10 rounded-lg bg-execEmerald/15 text-execEmerald flex items-center justify-center flex-shrink-0">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="text-xs text-slate-500 dark:text-[#94A3B8]">Phone</p>
+                                        <a href="tel:+919650323179" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-execEmerald block">+91 96503 23179</a>
+                                    </div>
+                                </div>
+                                <button data-copy="+91 96503 23179" data-label="Phone number" aria-label="Copy Phone" class="copy-btn p-2 rounded-lg text-slate-500 hover:text-execEmerald hover:bg-slate-200/60 dark:hover:bg-cardDark transition-colors">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </div>
+
+                            <a href="https://linkedin.com/in/sachin-sharma07" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-obsidian/70 border border-slate-200 dark:border-slate-400/15 hover:border-sfBlue/50 transition-colors group">
+                                <div class="w-10 h-10 rounded-lg bg-sfBlue/15 text-sfBlue flex items-center justify-center flex-shrink-0 group-hover:bg-sfBlue group-hover:text-white transition-colors">
+                                    <i class="fa-brands fa-linkedin-in"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-xs text-slate-500 dark:text-[#94A3B8]">LinkedIn</p>
+                                    <p class="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-sfBlue truncate">linkedin.com/in/sachin-sharma07</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Validated Contact Form -->
+                    <div class="lg:col-span-7 reveal">
+                        <form id="contact-form" class="p-6 sm:p-8 rounded-2xl exec-card shadow-sm space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Your Name</label>
+                                    <input type="text" id="name" name="name" placeholder="Enter your name" required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-obsidian/80 border border-slate-300 dark:border-slate-400/20 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-sfBlue focus:border-transparent transition-all">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Your Email</label>
+                                    <input type="email" id="email" name="email" placeholder="you@company.com" required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-obsidian/80 border border-slate-300 dark:border-slate-400/20 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-sfBlue focus:border-transparent transition-all">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
+                                <textarea id="message" name="message" rows="5" placeholder="Share details about the opportunity, project, or collaboration..." required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-obsidian/80 border border-slate-300 dark:border-slate-400/20 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-sfBlue focus:border-transparent transition-all resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-sfBlue via-execIndigo to-execCyan hover:opacity-95 text-white font-semibold shadow-lg shadow-sfBlue/25 transition-all active:scale-95">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 9. Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-400/15 bg-white dark:bg-obsidian py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+                <p class="text-sm text-slate-600 dark:text-[#94A3B8]">
+                    &copy; <span id="current-year"></span> <span class="font-semibold text-slate-900 dark:text-white">Sachin Sharma</span> • Salesforce QA Lead & Test Automation Architect.
+                </p>
+                <p class="text-xs text-slate-500 dark:text-[#94A3B8]/80 mt-1">
+                    Embed-ready for <a href="https://sites.google.com/view/sachin-sharma-salesforce-qa-le/full-page-embed" target="_blank" rel="noopener noreferrer" class="text-sfBlue dark:text-execCyan hover:underline">Google Sites Full-Page Embed</a> (host <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-cardDark">unnamed_3.jpg</code> alongside this HTML or use a public image URL).
+                </p>
+            </div>
+            <a href="#home" aria-label="Back to Top" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl exec-card text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-sfBlue dark:hover:text-execCyan transition-all">
+                Back to Top
+                <i class="fa-solid fa-arrow-up text-xs"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 1. Dark / Light Mode Toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const htmlEl = document.documentElement;
+            if (localStorage.getItem('theme') === 'light') {
+                htmlEl.classList.remove('dark');
+            }
+            themeToggle.addEventListener('click', () => {
+                htmlEl.classList.toggle('dark');
+                localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+            });
+
+            // 2. Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                menuIcon.className = isHidden ? 'fa-solid fa-bars text-base' : 'fa-solid fa-xmark text-base';
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.className = 'fa-solid fa-bars text-base';
+                });
+            });
+
+            // 3. Active Section Scroll-Spy
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const spyObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.toggle('active-link', link.dataset.section === id);
+                        });
+                    }
+                });
+            }, { rootMargin: '-40% 0px -50% 0px' });
+            sections.forEach(sec => spyObserver.observe(sec));
+
+            // 4. Rotating Typing Animation
+            const roles = [
+                'Salesforce QA Lead',
+                'Test Automation Architect',
+                'Quality Engineering Leader',
+                'Agentic AI Test Engineer'
+            ];
+            const typedTextEl = document.getElementById('typed-text');
+            let roleIndex = 0, charIndex = 0, isDeleting = false;
+
+            function typeEffect() {
+                const currentRole = roles[roleIndex];
+                typedTextEl.textContent = isDeleting
+                    ? currentRole.substring(0, charIndex - 1)
+                    : currentRole.substring(0, charIndex + 1);
+                charIndex += isDeleting ? -1 : 1;
+
+                let speed = isDeleting ? 40 : 80;
+                if (!isDeleting && charIndex === currentRole.length) {
+                    speed = 1800;
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                    speed = 350;
+                }
+                setTimeout(typeEffect, speed);
+            }
+            typeEffect();
+
+            // 5. Toast Notification Helper
+            function showToast(message, type = 'success') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                const bgClass = type === 'success'
+                    ? 'bg-cardDark border-execCyan/40 text-white'
+                    : 'bg-red-950 border-red-500/50 text-red-100';
+                const iconClass = type === 'success'
+                    ? 'fa-solid fa-circle-check text-execEmerald'
+                    : 'fa-solid fa-circle-exclamation text-red-400';
+
+                toast.className = `pointer-events-auto flex items-center gap-3 px-5 py-3.5 rounded-xl border shadow-2xl transform translate-y-4 opacity-0 transition-all duration-300 ${bgClass}`;
+                toast.innerHTML = `<i class="${iconClass} text-lg"></i><span class="text-sm font-medium">${message}</span>`;
+
+                container.appendChild(toast);
+                requestAnimationFrame(() => toast.classList.remove('translate-y-4', 'opacity-0'));
+
+                setTimeout(() => {
+                    toast.classList.add('translate-y-4', 'opacity-0');
+                    setTimeout(() => toast.remove(), 300);
+                }, 3200);
+            }
+
+            // 6. Click-to-Copy Helper (iFrame-safe)
+            function copyText(text, label) {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(`${label} copied: ${text}`);
+                } catch (err) {
+                    showToast(`Could not copy ${label}`, 'error');
+                }
+                document.body.removeChild(textarea);
+            }
+
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    copyText(btn.dataset.copy, btn.dataset.label || 'Text');
+                });
+            });
+
+            // 7. Scroll Reveal & Animated Counters
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        entry.target.querySelectorAll('.counter').forEach(counter => {
+                            if (counter.dataset.animated) return;
+                            counter.dataset.animated = 'true';
+                            const target = +counter.dataset.target;
+                            const suffix = counter.dataset.suffix || '';
+                            const duration = 1100;
+                            const stepTime = 25;
+                            const increment = target / (duration / stepTime);
+                            let current = 0;
+
+                            const timer = setInterval(() => {
+                                current += increment;
+                                if (current >= target) {
+                                    counter.textContent = target + suffix;
+                                    clearInterval(timer);
+                                } else {
+                                    counter.textContent = Math.floor(current);
+                                }
+                            }, stepTime);
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            // 8. Filterable Architecture & Impact Grid
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.dataset.filter;
+                    filterBtns.forEach(b => {
+                        b.className = 'filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all exec-card text-slate-600 dark:text-[#94A3B8] hover:border-sfBlue/50';
+                    });
+                    btn.className = 'filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-gradient-to-r from-sfBlue to-execIndigo text-white shadow-md shadow-sfBlue/25';
+
+                    projectCards.forEach(card => {
+                        const categories = card.dataset.categories.split(' ');
+                        if (filter === 'all' || categories.includes(filter)) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // 9. Experience Timeline Expand/Collapse
+            document.querySelectorAll('.toggle-exp-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const card = btn.closest('div.p-6');
+                    const details = card.querySelector('.exp-details');
+                    const isHidden = details.classList.toggle('hidden');
+                    btn.innerHTML = isHidden
+                        ? '<span>Expand</span> <i class="fa-solid fa-chevron-down text-[10px]"></i>'
+                        : '<span>Collapse</span> <i class="fa-solid fa-chevron-up text-[10px]"></i>';
+                });
+            });
+
+            // 10. Contact Form Validation & Toast
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const message = document.getElementById('message').value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (!name || !email || !message) {
+                    showToast('Please fill in all fields before submitting.', 'error');
+                    return;
+                }
+                if (!emailRegex.test(email)) {
+                    showToast('Please enter a valid email address.', 'error');
+                    return;
+                }
+
+                showToast(`Thank you, ${name}! Your message has been sent to Sachin.`);
+                contactForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>
